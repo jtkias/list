@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two books, two free chapters | J.T. KIAS</title>
+<meta property="og:title" content="Two books, one free chapter from each"><meta property="og:description" content="Seek Miracles and Confessions of an African Mafia Princess.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17110a radial-gradient(circle at 50% 0,#6a4318,#17110a 60%);min-height:100vh;color:#f0e3c6;font:17px/1.6 'Work Sans',sans-serif;padding:28px 16px}
+main{max-width:760px;margin:auto;text-align:center}h1{font:900 clamp(2rem,7vw,3.2rem)/1.08 'Fraunces',serif;margin:0 0 10px}h2{font:600 1.2rem/1.25 'Fraunces',serif;margin:12px 0 4px}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.cover{aspect-ratio:3/4;border-radius:4px 12px 12px 4px;border-left:6px solid #a3702e;box-shadow:0 18px 30px #0008;display:grid;place-items:center;padding:10px;overflow:hidden;position:relative;background:#43290f;font:900 clamp(1.1rem,4.5vw,2rem)/1.15 'Fraunces',serif}
+.cover.b{background:#4a1218}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tag{color:#e2b85f;font-weight:600}
+button,.btn{display:block;width:100%;max-width:420px;margin:12px auto 0;padding:16px;background:#a3702e;color:#17110a;border:0;border-radius:4px;font:600 1.05rem 'Work Sans',sans-serif;cursor:pointer;text-decoration:none}
+.card{background:#f0e3c6;color:#17110a;border-radius:8px;padding:24px;max-width:460px;margin:auto;text-align:left}.card .tag{color:#43290f}
+input:not([type=checkbox]):not(.hp){width:100%;padding:14px;margin:6px 0;border:1px solid #43290f66;border-radius:4px;font:inherit}label{display:block;margin:8px 0}
+.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Start a book today</h1><p class="tag">One free chapter from each. Pick one, or take both.</p>
+<div class="books">
+<section><div class="cover">Seek Miracles<img src="../covers/miracles_cover.webp" alt="Seek Miracles cover" onerror="this.remove()"></div><h2>Seek Miracles</h2><p>Non-fiction. Faith principles to start your year.</p><p class="tag">Free chapter included</p></section>
+<section><div class="cover b">Confessions of an African Mafia Princess<img src="../covers/mafia_princess.webp" alt="Confessions of an African Mafia Princess cover" onerror="this.remove()"></div><h2>Confessions of an African Mafia Princess</h2><p>Fiction. Her confession starts here.</p><p class="tag">Free chapter included</p></section>
+</div>
+<button id="open">Get my free chapters</button>
+<form id="f" class="card" hidden>
+<label><input type="checkbox" name="books" value="seek-miracles" checked> Seek Miracles</label>
+<label><input type="checkbox" name="books" value="mafia-princess" checked> Confessions of an African Mafia Princess</label>
+<input name="name" placeholder="Name or nickname" maxlength="30" required aria-label="Name or nickname">
+<input name="email" type="email" placeholder="Email" required aria-label="Email">
+<input name="wa" type="tel" placeholder="WhatsApp number (optional)" aria-label="WhatsApp number">
+<input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label><input type="checkbox" required> Send me my chapters and news about these books. I can stop any time.</label>
+<button>Send my free chapters</button><p id="msg" role="status"></p></form>
+<div id="ty" class="card" hidden><h2>Thank you. You’re on the reading list.</h2><p>Check your email and spam folder.</p><div id="links"></div></div>
+</main><script>
+const API=''; // paste your Apps Script /exec URL
+const $=i=>document.getElementById(i), src=new URLSearchParams(location.search).get('src')||'readinglist';
+$('open').onclick=()=>{$('open').hidden=true;$('f').hidden=false;$('f').scrollIntoView({behavior:'smooth'});};
+$('f').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),books=d.getAll('books'),b=e.target.querySelector('button'),m=$('msg');
+  if(!books.length){m.textContent='Tick at least one book.';return;}if(!API){m.textContent='The list opens soon.';return;}
+  b.disabled=true;m.textContent='Saving…';
+  try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({...Object.fromEntries(d),books,src})})).json();if(!r.ok)throw r.error;
+    e.target.hidden=true;$('ty').hidden=false;
+    r.chapters.forEach(c=>{const x=document.createElement(c.url?'a':'p');x.textContent=c.url?'Read your free chapter of '+c.title:'Your chapter of '+c.title+' will be emailed to you.';if(c.url){x.href=c.url;x.className='btn';}$('links').appendChild(x);});
+  }catch(x){m.textContent=typeof x==='string'?x:'No connection. Try again.';b.disabled=false;}};
+</script></body></html>
